@@ -1,0 +1,17 @@
+create database hotel;
+use hotel;
+create table Hotels(hotel_id int primary key,
+					hotel_name varchar(60) unique,
+                    city varchar(40),
+                    rooms_available int not null);
+				
+insert into Hotels values(01, "ABC", "Rajkot", 10);
+insert into Hotels values(02, "PQR", "Morbi", 21);
+
+update Hotels
+set rooms_available = 30
+where hotel_id = 02;
+
+delete from Hotels where hotel_id = 01;
+select sum(rooms_available) as total_rooms from Hotels;
+select avg(rooms_available) as avg_rooms from Hotels;
